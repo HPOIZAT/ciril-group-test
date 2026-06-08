@@ -33,15 +33,14 @@ public class Forest {
 
     public List<int[]> getBurningTrees() {
         List<int[]> result = new ArrayList<>();
-        for (int x = 0; x < width; x++)
-            for (int y = 0; y < height; y++)
-                if (grid[x][y].isBurning())
+        for (int x = 0; x < width; x++) {
+            for (int y = 0; y < height; y++) {
+                if (grid[x][y].isBurning()) {
                     result.add(new int[]{x, y});
+                }
+            }
+        }
         return result;
-    }
-
-    public boolean hasNoBurningTrees() {
-        return getBurningTrees().isEmpty();
     }
 
     public List<int[]> getAdjacentTrees(int x, int y) {

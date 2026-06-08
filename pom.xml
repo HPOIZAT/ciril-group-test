@@ -61,7 +61,15 @@
         </configuration>
       </plugin>
 
-      <!-- Fat JAR exécutable -->
+      <plugin>
+        <groupId>org.openjfx</groupId>
+        <artifactId>javafx-maven-plugin</artifactId>
+        <version>0.0.8</version>
+        <configuration>
+            <mainClass>com.cirilgrouptest.forestfire.Main</mainClass>
+        </configuration>
+      </plugin> 
+
       <plugin>
           <groupId>org.apache.maven.plugins</groupId>
           <artifactId>maven-shade-plugin</artifactId>

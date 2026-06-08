@@ -69,8 +69,8 @@ public class SimulationService {
 
     private Forest initForest() {
         Forest forest = new Forest(this.forestWidth, this.forestHeight);
-        for (int[] coords : this.initialFires) {
-            forest.setTree(coords[0], coords[1], Tree.BURNING);
+        for (int[] pos : this.initialFires) {
+            forest.setTree(pos[0], pos[1], Tree.BURNING);
         }
         return forest;
     }

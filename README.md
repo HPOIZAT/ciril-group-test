@@ -1,10 +1,10 @@
 # Test Ciril Group - Simulateur de feu de forêt
 
-Simulation de propagation d'incendie de forêt sur une grille réalisé dans le cadre du test technique pour Ciril Group par Hugo POIZAT.
+Simulation de propagation d'incendie de forêt réalisée dans le cadre du test technique pour Ciril Group par Hugo POIZAT.
 
 ## Prérequis
 
-- Java 21 (JDK)
+- Java 21
 - Maven 3.9+
 
 ## Installation
@@ -41,17 +41,33 @@ Les paramètres de simulation se trouvent dans [src/main/resources/simulationCon
 
 ## Lancement
 
-Exécuter la simulation avec le plugin `exec-maven-plugin` :
+Lancer la simulation :
 
 ```bash
 mvn exec:java
 ```
 
-Ou via le JAR exécutable (fat JAR) :
+Ou via le JAR exécutable :
 
 ```bash
 mvn package
 java -jar target/ciril-group-forest-fire-1.0-SNAPSHOT.jar
+```
+
+Par défaut, le résultat de la simulation est affiché dans la console.
+
+### Interface graphique (JavaFX)
+
+Pour afficher la simulation avec l'interface graphique, rajouter l'argument `jfx` :
+
+```bash
+mvn exec:java -Dexec.args="jfx"
+```
+
+Ou avec le JAR exécutable :
+
+```bash
+java -jar target/ciril-group-forest-fire-1.0-SNAPSHOT.jar jfx
 ```
 
 ## Lancement des tests

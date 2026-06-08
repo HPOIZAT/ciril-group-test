@@ -5,6 +5,7 @@ import java.util.List;
 import com.cirilgrouptest.forestfire.config.ConfigLoader;
 import com.cirilgrouptest.forestfire.config.SimulationConfig;
 import com.cirilgrouptest.forestfire.model.SimulationStep;
+import com.cirilgrouptest.forestfire.render.SimulationRenderer;
 import com.cirilgrouptest.forestfire.service.SimulationService;
 
 public class Main {
@@ -14,10 +15,14 @@ public class Main {
 
         List<SimulationStep> simulationSteps = simulationService.run();
 
-        System.out.println("Simulation terminée en " + (simulationSteps.size() - 1) + " étapes.");
-        for (SimulationStep step : simulationSteps) {
-            System.out.println("--- Étape " + (step.getStep() + 1) + " ---");
-            System.out.println(step.getForest());
+        if (args.length > 0 && args[0].equals("jfx")) {
+            SimulationRenderer.launch(simulationSteps);
+        } else {
+            System.out.println("Simulation terminée en " + (simulationSteps.size() - 1) + " étapes.");
+            for (SimulationStep step : simulationSteps) {
+                System.out.println("--- Étape " + (step.getStep() + 1) + " ---");
+                System.out.println(step.getForest());
+            }
         }
     }
 }

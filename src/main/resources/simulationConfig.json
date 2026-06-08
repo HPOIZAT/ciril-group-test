@@ -1,6 +1,6 @@
 {
-  "width": 15,
-  "height": 10,
+  "width": 20,
+  "height": 20,
   "propagationProbability": 0.5,
   "initialFires": [[4, 1], [10, 3], [1, 1], [12, 9]]
 }
